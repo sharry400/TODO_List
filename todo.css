@@ -1,0 +1,187 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.todo-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Subtle glass effect */
+    width: 100%;
+    max-width: 480px; /* Thora sa wide kiya hey better spacing ke liye */
+    padding: 40px 30px;
+    border-radius: 24px; /* More rounded corners */
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h2 {
+    color: #0f172a;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 15px;
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+.input-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 14px 18px;
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #334155;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+#task-input::placeholder {
+    color: #94a3b8;
+}
+
+#task-input:focus {
+    border-color: #3b82f6; 
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); 
+}
+
+#add-btn {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    transition: all 0.3s ease;
+}
+
+#add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+#add-btn:active {
+    transform: translateY(0);
+}
+
+#todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+    border-left: 4px solid #3b82f6; /* Left side par blue line */
+}
+
+.task-text {
+    font-size: 16px;
+    color: #1e293b;
+    font-weight: 500;
+    flex: 1;
+    word-break: break-all;
+    transition: all 0.3s ease;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-weight: 400;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 15px;
+}
+
+.actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #f1f5f9;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.complete-btn { color: #10b981; }
+.delete-btn { color: #ef4444; }
+
+.complete-btn:hover {
+    background-color: #dcfce7;
+    transform: scale(1.05);
+}
+
+.delete-btn:hover {
+    background-color: #fee2e2;
+    transform: scale(1.05);
+}
+@media screen and (max-width: 480px) {
+    .todo-container {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    
+    header h2 {
+        font-size: 26px;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #add-btn {
+        width: 100%;
+        padding: 16px;
+    }
+}
